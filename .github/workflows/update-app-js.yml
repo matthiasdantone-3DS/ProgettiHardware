@@ -19,7 +19,7 @@ jobs:
       - name: Aggiorna js/app.js
         run: |
           set -euo pipefail
-          curl -fsSL --retry 4 --retry-delay 5 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798333264.872c6137709d90f2/w5APNnE6YpQa/app.js" -o js/app.js
+          curl -fsSL --retry 4 --retry-delay 5 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798333264.ff872f3fea28611f/w5APNnE6YpQa/app.js" -o js/app.js
           test "$(wc -c < js/app.js)" -eq 78161
           node --check js/app.js
           git config user.name "github-actions[bot]"
