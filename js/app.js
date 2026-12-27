@@ -1040,6 +1040,7 @@
     const ownedSet = new Set(entry.owned);
     const total = p.steps.length;
     const done = entry.done.length;
+    const remaining = total - done;
     const complete = done === total;
     const percent = Math.round((done / total) * 100);
 
@@ -1069,11 +1070,11 @@
     const ringHeading = $('#ringHeading', els.project);
     if (ringHeading) ringHeading.textContent = complete ? 'Progetto completo!' : done === 0 ? 'Si parte!' : 'Ci sei quasi';
     const ringSub = $('#ringSub', els.project);
-    if (ringSub) ringSub.textContent = complete ? 'Tutti i passi sono segnati.' : done === 0 ? 'Segna i passi man mano che funzionano.' : `Mancano ${total - done} passi alla fine.`;
+    if (ringSub) ringSub.textContent = complete ? 'Tutti i passi sono segnati.' : done === 0 ? 'Segna i passi man mano che funzionano.' : `${remaining === 1 ? 'Manca 1 passo alla fine.' : `Mancano ${remaining} passi alla fine.`}`;
     const asideBar = $('#asideBar', els.project);
     if (asideBar) asideBar.style.width = `${percent}%`;
     const asideCopy = $('#asideCopy', els.project);
-    if (asideCopy) asideCopy.textContent = complete ? 'Progetto completato. Ottimo lavoro: rileggi la checklist finale e mostra il risultato.' : done === 0 ? 'Non hai ancora segnato passi. Parti dal primo: ti basta poco.' : `Ti mancano ${total - done} passi. Continua da dove eri rimasto.`;
+    if (asideCopy) asideCopy.textContent = complete ? 'Progetto completato. Ottimo lavoro: rileggi la checklist finale e mostra il risultato.' : done === 0 ? 'Non hai ancora segnato passi. Parti dal primo: ti basta poco.' : `${remaining === 1 ? 'Ti manca 1 passo.' : `Ti mancano ${remaining} passi.`} Continua da dove eri rimasto.`;
 
     let nextIndex = -1;
     for (let i = 0; i < total; i++) {
@@ -1192,14 +1193,14 @@
         <div class="modal-overall">
           <div class="overall-top">
             <p><strong id="overallPct">${overall}%</strong> del percorso completo</p>
-            <p id="overallCopy">${started ? `Hai completato ${doneSteps} passi su ${TOTAL_STEPS}.` : 'Quando segni il primo passo, lo trovi qui.'}</p>
+            <p id="overallCopy">${started ? `Hai completato ${doneSteps} ${doneSteps === 1 ? 'passo' : 'passi'} su ${TOTAL_STEPS}.` : 'Quando segni il primo passo, lo trovi qui.'}</p>
           </div>
           <div class="overall-bar" aria-hidden="true"><span id="overallBar" style="width:${overall}%"></span></div>
         </div>
 
         <div class="modal-stats">
-          <div class="modal-stat"><strong>${started}</strong><span>progetti iniziati</span></div>
-          <div class="modal-stat"><strong>${completed}</strong><span>progetti completati</span></div>
+          <div class="modal-stat"><strong>${started}</strong><span>${started === 1 ? 'progetto iniziato' : 'progetti iniziati'}</span></div>
+          <div class="modal-stat"><strong>${completed}</strong><span>${completed === 1 ? 'progetto completato' : 'progetti completati'}</span></div>
           <div class="modal-stat"><strong>${doneSteps}/${TOTAL_STEPS}</strong><span>passi segnati come fatti</span></div>
         </div>
 
